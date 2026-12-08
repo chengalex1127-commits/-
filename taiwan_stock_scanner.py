@@ -2,6 +2,7 @@
 """
 台股均線訊號掃描器
 安裝：
+
     pip install streamlit yfinance pandas numpy plotly
 執行：
     streamlit run taiwan_stock_scanner.py
@@ -573,9 +574,11 @@ def render_stock_card(result: dict) -> None:
                 hovermode="x unified",
                 legend=dict(orientation="h"),
             )
-            st.plotly_chart(fig, use_container_width=True)
-
-
+            st.plotly_chart(
+    fig,
+    use_container_width=True,
+    key=f"stock_chart_{ticker}"
+)
 def render_group(results: list[dict], category: str) -> None:
     selected = []
     for result in results:
