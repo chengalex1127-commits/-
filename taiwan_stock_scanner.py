@@ -514,7 +514,7 @@ def metric_card(label: str, value: int, color: str) -> None:
     )
 
 
-def render_stock_card(result: dict) -> None:
+def render_stock_card(result: dict, category: str) -> None:
     ticker = result["ticker"]
     change = result["change_pct"]
     change_color = "buy" if change >= 0 else "sell"
@@ -577,7 +577,7 @@ def render_stock_card(result: dict) -> None:
             st.plotly_chart(
     fig,
     use_container_width=True,
-    key=f"stock_chart_{ticker}"
+    key=f"stock_chart_{category}_{ticker}"
 )
 def render_group(results: list[dict], category: str) -> None:
     selected = []
@@ -592,7 +592,7 @@ def render_group(results: list[dict], category: str) -> None:
         return
 
     for result in selected:
-        render_stock_card(result)
+        render_stock_card(result, category)
 
 
 # ---------------------------------------------------------------------
