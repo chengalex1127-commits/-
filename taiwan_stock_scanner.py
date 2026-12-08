@@ -575,10 +575,10 @@ def render_stock_card(result: dict, category: str) -> None:
                 legend=dict(orientation="h"),
             )
             st.plotly_chart(
-    fig,
-    use_container_width=True,
-    key=f"stock_chart_{category}_{ticker}"
-)
+                fig,
+                use_container_width=True,
+                key=f"stock_chart_{category}_{ticker}"
+            )
 def render_group(results: list[dict], category: str) -> None:
     selected = []
     for result in results:
